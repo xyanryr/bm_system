@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel - Barangay Alabang</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="/BARANGAY_MANAGEMENT_SYSTEM/frontend/css/Admin.css"
+    />
+  </head>
+  <body>
+    <div class="admin-container">
+      <!-- Sidebar -->
+      <div class="admin-sidebar">
+        <div class="admin-logo">
+          <h2>Admin Panel</h2>
+          <p>Barangay Alabang</p>
+        </div>
+
+        <ul class="admin-menu">
+          <li>
+            <a href="#" class="active" data-tab="dashboard"
+              ><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a
+            >
+          </li>
+          <li>
+            <a href="#" data-tab="news"
+              ><i class="fas fa-newspaper"></i> <span>News Slides</span></a
+            >
+          </li>
+          <li>
+            <a href="#" data-tab="events"
+              ><i class="fas fa-calendar-alt"></i> <span>Events</span></a
+            >
+          </li>
+          <li>
+            <a href="#" data-tab="announcements"
+              ><i class="fas fa-bullhorn"></i> <span>Announcements</span></a
+            >
+          </li>
+          <li>
+            <a href="#" data-tab="welcome"
+              ><i class="fas fa-door-open"></i> <span>Welcome Page</span></a
+            >
+          </li>
+          <li>
+            <a href="#" data-tab="calendar"
+              ><i class="far fa-calendar"></i> <span>Calendar</span></a
+            >
+          </li>
+          <li>
+            <a href="#" data-tab="govt-hours"
+              ><i class="fas fa-clock"></i> <span>Gov't Hours</span></a
+            >
+          </li>
+          <li>
+            <a href="#" data-tab="users"
+              ><i class="fas fa-users"></i> <span>User Management</span></a
+            >
+          </li>
+          <li>
+            <a href="#" data-tab="settings"
+              ><i class="fas fa-cog"></i> <span>Settings</span></a
+            >
+          </li>
+          <li>
+            <a href="public_homepage.html" target="_blank">
+              <i class="fas fa-eye"></i>
+              <span>Preview Homepage</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" id="admin-logout"
+              ><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a
+            >
+          </li>
+        </ul>
+      </div>
+
+      <!-- Main Content -->
+      <div class="admin-main">
+        <div class="admin-header">
+          <div class="admin-title">
+            <h1>Admin Dashboard</h1>
+          </div>
+          <div class="admin-user">
+            <img
+              src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=880&q=80"
+              alt="Admin User"
+            />
+            <div>
+              <div id="admin-username">Admin User</div>
+              <small>Administrator</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Tab -->
+        <div class="tab-content active" id="dashboard">
+          <div class="admin-content">
+            <div class="content-header">
+              <h2>Dashboard Overview</h2>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-icon news">
+                  <i class="fas fa-newspaper"></i>
+                </div>
+                <div class="stat-info">
+                  <h3>4</h3>
+                  <p>News Slides</p>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-icon events">
+                  <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="stat-info">
+                  <h3>3</h3>
+                  <p>Upcoming Events</p>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-icon announcements">
+                  <i class="fas fa-bullhorn"></i>
+                </div>
+                <div class="stat-info">
+                  <h3>3</h3>
+                  <p>Active Announcements</p>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-icon users">
+                  <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-info">
+                  <h3 id="user-count">1,250</h3>
+                  <p>Registered Users</p>
+                </div>
+              </div>
+            </div>
+
+            <h3>Recent Activity</h3>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Action</th>
+                  <th>Item</th>
+                  <th>Date</th>
+                  <th>User</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Updated</td>
+                  <td>Community Clean-up Drive Event</td>
+                  <td>June 22, 2023</td>
+                  <td>Admin User</td>
+                </tr>
+                <tr>
+                  <td>Added</td>
+                  <td>New Community Center News Slide</td>
+                  <td>June 20, 2023</td>
+                  <td>Admin User</td>
+                </tr>
+                <tr>
+                  <td>Published</td>
+                  <td>Water Interruption Announcement</td>
+                  <td>June 18, 2023</td>
+                  <td>Admin User</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- News Slides Tab -->
+        <div class="tab-content" id="news">
+          <div class="admin-content">
+            <div class="content-header">
+              <h2>Manage News Slides</h2>
+              <button class="btn btn-primary" id="add-news-slide">
+                Add New Slide
+              </button>
+            </div>
+
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Title</th>
+                  <th>Description</th>
+                  <th>Link</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="news-table-body">
+                <!-- <tr>
+                  <td>
+                    <img
+                      src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                      alt="News Slide"
+                      style="width: 80px; height: 60px; object-fit: cover"
+                    />
+                  </td>
+                  <td>New Community Center Opens</td>
+                  <td>
+                    The City of Alabang inaugurated its new community center
+                    with modern facilities
+                  </td>
+                  <td>https://example.com/community-center</td>
+                  <td class="action-buttons">
+                    <button class="action-btn btn-primary">Edit</button>
+                    <button class="action-btn btn-danger">Delete</button>
+                  </td>
+                </tr> -->
+                <!--- <tr>
+                  <td>
+                    <img
+                      src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                      alt="News Slide"
+                      style="width: 80px; height: 60px; object-fit: cover"
+                    />
+                  </td>
+                  <td>Summer Festival Returns</td>
+                  <td>
+                    Join us for the annual Alabang Summer Festival with cultural
+                    performances
+                  </td>
+                  <td>https://example.com/festival</td>
+                  <td class="action-buttons">
+                    <button class="action-btn btn-primary">Edit</button>
+                    <button class="action-btn btn-danger">Delete</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <img
+                      src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1173&q=80"
+                      alt="News Slide"
+                      style="width: 80px; height: 60px; object-fit: cover"
+                    />
+                  </td>
+                  <td>Road Rehabilitation Project</td>
+                  <td>
+                    Major infrastructure improvements underway across the city
+                  </td>
+                  <td>https://example.com/infrastructure</td>
+                  <td class="action-buttons">
+                    <button class="action-btn btn-primary">Edit</button>
+                    <button class="action-btn btn-danger">Delete</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <img
+                      src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                      alt="News Slide"
+                      style="width: 80px; height: 60px; object-fit: cover"
+                    />
+                  </td>
+                  <td>New Education Programs</td>
+                  <td>
+                    Expanding educational opportunities for Alabang residents
+                  </td>
+                  <td>https://example.com/education</td>
+                  <td class="action-buttons">
+                    <button class="action-btn btn-primary">Edit</button>
+                    <button class="action-btn btn-danger">Delete</button>
+                  </td>
+                </tr> -->
+              </tbody>
+            </table>
+
+            <div class="admin-tabs">
+              <div class="tab active" data-subtab="news-form">
+                Add/Edit Slide
+              </div>
+            </div>
+
+            <div class="tab-content active" id="news-form">
+              <form id="news-slide-form">
+                <div class="form-group">
+                  <label for="news-title">Title</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="news-title"
+                    placeholder="Enter slide title"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="news-description">Description</label>
+                  <textarea
+                    class="form-control"
+                    id="news-description"
+                    placeholder="Enter slide description"
+                  ></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label for="news-link">Link URL</label>
+                  <input
+                    type="url"
+                    class="form-control"
+                    id="news-link"
+                    placeholder="https://example.com"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="news-image">Image</label>
+                  <input
+                    type="file"
+                    class="form-control"
+                    id="news-image"
+                    accept="image/*"
+                  />
+                  <img
+                    id="news-image-preview"
+                    class="image-preview"
+                    src=""
+                    alt="Preview"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <button type="submit" class="btn btn-success">
+                    Save Slide
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-secondary"
+                    id="cancel-news"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Events Tab -->
+        <div class="tab-content" id="events">
+          <div class="admin-content">
+            <div class="content-header">
+              <h2>Manage Events</h2>
+              <button class="btn btn-primary" id="add-event">
+                Add New Event
+              </button>
+            </div>
+
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Title</th>
+                  <th>Description</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="events-table-body">
+                <!--- <tr>
+                  <td>June 25, 2023 | 3:00 PM</td>
+                  <td>Community Clean-up Drive</td>
+                  <td>
+                    Join fellow residents in keeping our community clean and
+                    green. Meet at Alabang Town Center.
+                  </td>
+                  <td class="action-buttons">
+                    <button class="action-btn btn-primary">Edit</button>
+                    <button class="action-btn btn-danger">Delete</button>
+                  </td>
+                </tr> -->
+                <tr>
+                  <td>July 1-2, 2025 | All Day</td>
+                  <td>Alabang Summer Festival</td>
+                  <td>
+                    Annual summer celebration with food stalls, cultural
+                    performances, and games for all ages.
+                  </td>
+                  <td class="action-buttons">
+                    <button class="action-btn btn-primary">Edit</button>
+                    <button class="action-btn btn-danger">Delete</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>July 15, 2025 | 9:00 AM</td>
+                  <td>Free Health Check-up</td>
+                  <td>
+                    Free medical check-ups and consultations at the new
+                    Community Center.
+                  </td>
+                  <td class="action-buttons">
+                    <button class="action-btn btn-primary">Edit</button>
+                    <button class="action-btn btn-danger">Delete</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="admin-tabs">
+              <div class="tab active" data-subtab="event-form">
+                Add/Edit Event
+              </div>
+            </div>
+
+            <div class="tab-content active" id="event-form">
+              <form id="eventForm">
+                <input type="hidden" id="event_id" />
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Date</label>
+                    <input
+                      type="date"
+                      id="event_date"
+                      class="form-control"
+                      required
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label>Time</label>
+                    <input type="time" id="event_time" class="form-control" />
+                  </div>
+
+                  <div class="form-group">
+                    <label>All Day</label>
+                    <select id="is_all_day" class="form-control">
+                      <option value="0">No</option>
+                      <option value="1">Yes</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label>Event Title</label>
+                  <input type="text" id="title" class="form-control" required />
+                </div>
+
+                <div class="form-group">
+                  <label>Description</label>
+                  <textarea id="description" class="form-control"></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label>Location</label>
+                  <input type="text" id="location" class="form-control" />
+                </div>
+
+                <div class="form-group">
+                  <label>Status</label>
+                  <select id="status" class="form-control">
+                    <option value="published">Published</option>
+                    <option value="cancelled">Cancelled</option>
+                  </select>
+                </div>
+
+                <div style="display: flex; gap: 10px">
+                  <button
+                    type="button"
+                    class="btn btn-secondary"
+                    id="cancelEventBtn"
+                  >
+                    Cancel
+                  </button>
+                  <button type="submit" class="btn btn-success">
+                    Save Event
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Announcements Tab -->
+        <div class="tab-content" id="announcements">
+          <div class="admin-content">
+            <div class="content-header">
+              <h2>Manage Announcements</h2>
+              <button class="btn btn-primary" id="add-announcement">
+                Add New Announcement
+              </button>
+            </div>
+
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Title</th>
+                  <th>Description</th>
+                  <th>Important</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>June 20, 2023</td>
+                  <td>Water Interruption Schedule</td>
+                  <td>
+                    Water supply will be temporarily interrupted in selected
+                    areas from June 25-26 for pipeline maintenance.
+                  </td>
+                  <td><span class="badge badge-danger">Yes</span></td>
+                  <td class="action-buttons">
+                    <button class="action-btn btn-primary">Edit</button>
+                    <button class="action-btn btn-danger">Delete</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>June 18, 2023</td>
+                  <td>New Business Permit Requirements</td>
+                  <td>
+                    Updated requirements for business permit applications
+                    effective July 1, 2023.
+                  </td>
+                  <td><span class="badge badge-secondary">No</span></td>
+                  <td class="action-buttons">
+                    <button class="action-btn btn-primary">Edit</button>
+                    <button class="action-btn btn-danger">Delete</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>June 15, 2025</td>
+                  <td>Scholarship Applications Open</td>
+                  <td>
+                    City scholarship program applications for SY 2023-2024 are
+                    now being accepted.
+                  </td>
+                  <td><span class="badge badge-secondary">No</span></td>
+                  <td class="action-buttons">
+                    <button class="action-btn btn-primary">Edit</button>
+                    <button class="action-btn btn-danger">Delete</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="admin-tabs">
+              <div class="tab active" data-subtab="announcement-form">
+                Add/Edit Announcement
+              </div>
+            </div>
+
+            <div class="tab-content active" id="announcement-form">
+              <form id="announcement-form">
+                <div class="form-group">
+                  <label for="announcement-date">Date</label>
+                  <input
+                    type="date"
+                    class="form-control"
+                    id="announcement-date"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="announcement-title">Title</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="announcement-title"
+                    placeholder="Enter announcement title"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="announcement-description">Description</label>
+                  <textarea
+                    class="form-control"
+                    id="announcement-description"
+                    placeholder="Enter announcement description"
+                  ></textarea>
+                </div>
+
+                <div class="form-group">
+                  <div class="form-check">
+                    <input
+                      type="checkbox"
+                      class="form-check-input"
+                      id="announcement-important"
+                    />
+                    <label class="form-check-label" for="announcement-important"
+                      >Mark as Important</label
+                    >
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <button type="submit" class="btn btn-success">
+                    Save Announcement
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-secondary"
+                    id="cancel-announcement"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Welcome Page Tab -->
+        <div class="tab-content" id="welcome">
+          <div class="admin-content">
+            <div class="content-header">
+              <h2>Edit Welcome Page Content</h2>
+            </div>
+
+            <div class="admin-tabs">
+              <div class="tab active" data-subtab="welcome-about">About</div>
+              <div class="tab" data-subtab="welcome-purpose">Purpose</div>
+              <div class="tab" data-subtab="welcome-barangay">
+                About Barangay
+              </div>
+              <div class="tab" data-subtab="welcome-services">Services</div>
+              <div class="tab" data-subtab="welcome-mission">
+                Mission & Vision
+              </div>
+            </div>
+
+            <div class="tab-content active" id="welcome-about">
+              <form id="welcome-about-form">
+                <div class="form-group">
+                  <label for="welcome-title">Welcome Title</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="welcome-title"
+                    value="Welcome to Barangay Alabang"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="welcome-subtitle">Welcome Subtitle</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="welcome-subtitle"
+                    value="Your gateway to community services, events, and information in the City of Alabang"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="welcome-about-content">About Content</label>
+                  <textarea
+                    class="form-control"
+                    id="welcome-about-content"
+                    rows="6"
+                  >
+This official Barangay Alabang portal is designed to keep residents informed and connected with our community. Our platform provides easy access to essential services, upcoming events, announcements, and resources.
+
+Whether you're looking for government services, community events, or important announcements, you'll find everything you need right here.</textarea
+                  >
+                </div>
+
+                <div class="form-group">
+                  <button type="submit" class="btn btn-success">
+                    Save Changes
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div class="tab-content" id="welcome-purpose">
+              <form id="welcome-purpose-form">
+                <div class="form-group">
+                  <label for="welcome-purpose-title">Purpose Title</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="welcome-purpose-title"
+                    value="Our Purpose"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="welcome-purpose-intro"
+                    >Purpose Introduction</label
+                  >
+                  <textarea
+                    class="form-control"
+                    id="welcome-purpose-intro"
+                    rows="3"
+                  >
+The Barangay Alabang website serves as a digital hub for our community, with the following objectives:</textarea
+                  >
+                </div>
+
+                <div class="form-group">
+                  <label for="welcome-purpose-items"
+                    >Purpose Items (one per line)</label
+                  >
+                  <textarea
+                    class="form-control"
+                    id="welcome-purpose-items"
+                    rows="6"
+                  >
+Provide timely information about barangay activities and services
+Facilitate communication between residents and local government
+Showcase community events and opportunities for involvement
+Offer convenient access to government resources and forms
+Promote transparency in barangay operations</textarea
+                  >
+                </div>
+
+                <div class="form-group">
+                  <button type="submit" class="btn btn-success">
+                    Save Changes
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Other welcome page tabs would follow similar structure -->
+          </div>
+        </div>
+
+        <!-- Calendar Tab -->
+        <div class="tab-content" id="calendar">
+          <div class="admin-content">
+            <div class="content-header">
+              <h2>Manage Calendar Events</h2>
+              <button class="btn btn-primary" id="add-calendar-event">
+                Add Calendar Event
+              </button>
+            </div>
+
+            <p>
+              Calendar events are automatically synchronized with the Events
+              section. You can manage calendar-specific settings here.
+            </p>
+
+            <div class="form-group">
+              <label for="calendar-sync">Sync with Events</label>
+              <select class="form-control" id="calendar-sync">
+                <option value="auto" selected>
+                  Automatically sync with Events
+                </option>
+                <option value="manual">Manual management only</option>
+              </select>
+            </div>
+
+            <h3>Upcoming Calendar Events</h3>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Event</th>
+                  <th>Calendar Display</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>June 25, 2023</td>
+                  <td>Community Clean-up Drive</td>
+                  <td>Yes</td>
+                  <td class="action-buttons">
+                    <button class="action-btn btn-primary">Edit</button>
+                    <button class="action-btn btn-danger">Remove</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>July 1-2, 2025</td>
+                  <td>Alabang Summer Festival</td>
+                  <td>Yes</td>
+                  <td class="action-buttons">
+                    <button class="action-btn btn-primary">Edit</button>
+                    <button class="action-btn btn-danger">Remove</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>July 15, 2025</td>
+                  <td>Free Health Check-up</td>
+                  <td>Yes</td>
+                  <td class="action-buttons">
+                    <button class="action-btn btn-primary">Edit</button>
+                    <button class="action-btn btn-danger">Remove</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Government Hours Tab -->
+        <div class="tab-content" id="govt-hours">
+          <div class="admin-content">
+            <div class="content-header">
+              <h2>Manage Government Hours</h2>
+            </div>
+
+            <form id="govt-hours-form">
+              <div class="form-group">
+                <label for="office-hours-title">Office Hours Title</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="office-hours-title"
+                  value="Office Hours"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="office-hours-description"
+                  >Office Hours Description</label
+                >
+                <textarea
+                  class="form-control"
+                  id="office-hours-description"
+                  rows="3"
+                >
+City Government offices are open during the following hours:</textarea
+                >
+              </div>
+
+              <h3>Office Hours Schedule</h3>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="monday-thursday">Monday - Thursday</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="monday-thursday"
+                    value="8:00 AM - 5:00 PM"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="friday">Friday</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="friday"
+                    value="8:00 AM - 4:00 PM"
+                  />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="saturday">Saturday</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="saturday"
+                    value="9:00 AM - 12:00 PM"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="sunday">Sunday</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="sunday"
+                    value="Closed"
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="form-check">
+                  <input
+                    type="checkbox"
+                    class="form-check-input"
+                    id="show-status"
+                    checked
+                  />
+                  <label class="form-check-label" for="show-status"
+                    >Show current open/closed status</label
+                  >
+                </div>
+              </div>
+
+              <div class="form-group">
+                <button type="submit" class="btn btn-success">
+                  Save Changes
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Users Tab -->
+        <div class="tab-content" id="users">
+          <div class="admin-content">
+            <div class="content-header">
+              <h2>User Management</h2>
+            </div>
+
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Barangay</th>
+                  <th>Type</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="users-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div class="tab-content" id="settings">
+          <div class="admin-content">
+            <div class="content-header">
+              <h2>System Settings</h2>
+            </div>
+
+            <form id="system-settings-form">
+              <div class="form-group">
+                <label for="site-title">Site Title</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="site-title"
+                  value="Barangay Alabang"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="admin-email">Admin Email</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="admin-email"
+                  value="admin@alabang.gov.ph"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="maintenance-mode">Maintenance Mode</label>
+                <select class="form-control" id="maintenance-mode">
+                  <option value="off">Off</option>
+                  <option value="on">On</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <button type="submit" class="btn btn-success">
+                  Save Settings
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="/BARANGAY_MANAGEMENT_SYSTEM/frontend/js/Admin.js"></script>
+  </body>
+</html>

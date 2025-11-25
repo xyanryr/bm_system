@@ -1,0 +1,48 @@
+<form id="event-form">
+  <div class="form-row">
+    <div class="form-group">
+      <label for="event-date">Date</label>
+      <input type="date" class="form-control" id="event-date" />
+    </div>
+    <div class="form-group">
+      <label for="event-time">Time</label>
+      <input type="time" class="form-control" id="event-time" />
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="event-title">Title</label>
+    <input
+      type="text"
+      class="form-control"
+      id="event-title"
+      placeholder="Enter event title"
+    />
+  </div>
+
+  <div class="form-group">
+    <label for="event-description">Description</label>
+    <textarea
+      class="form-control"
+      id="event-description"
+      placeholder="Enter event description"
+    ></textarea>
+  </div>
+
+  <div class="form-group">
+    <label for="event-location">Location</label>
+    <input
+      type="text"
+      class="form-control"
+      id="event-location"
+      placeholder="Enter event location"
+    />
+  </div>
+
+  <div class="form-group">
+    <button type="submit" class="btn btn-success">Save Event</button>
+    <button type="button" class="btn btn-secondary" id="cancel-event">
+      Cancel
+    </button>
+  </div>
+</form>

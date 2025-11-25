@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>City of Alabang - Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="/BARANGAY_MANAGEMENT_SYSTEM/frontend/css/Style.css"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="header-content">
+          <div class="location-info">
+            <div class="country">REPUBLIC OF THE PHILIPPINES</div>
+            <div class="city-muntinlupa">City of Muntinlupa</div>
+            <div class="city-alabang">BARANGAY ALABANG</div>
+          </div>
+
+          <div class="header-logo">
+            <div class="logo-container">
+              <i
+                class="fas fa-landmark"
+                style="font-size: 2.5rem; color: #003366"
+              ></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-bar">
+          <nav class="nav-links">
+            <a href="#" id="home-link" class="active"
+              ><i class="fas fa-home"></i> Home</a
+            >
+            <a href="#" id="welcome-link"
+              ><i class="fas fa-door-open"></i> Welcome</a
+            >
+          </nav>
+          <div class="weather-time">
+            <div class="weather-update">Weather update: Partly Cloudy</div>
+            <div class="time">
+              Time: <span id="current-time">Loading...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Logout Confirmation Modal -->
+    <div class="logout-modal" id="logout-modal">
+      <div class="logout-modal-content">
+        <h3>Confirm Logout</h3>
+        <p>Are you sure you want to log out of your account?</p>
+        <div class="logout-modal-buttons">
+          <button class="logout-modal-btn logout-cancel" id="logout-cancel">
+            Cancel
+          </button>
+          <button class="logout-modal-btn logout-confirm" id="logout-confirm">
+            Logout
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="main-content">
+        <!-- Vertical Icons Section -->
+        <section class="icons-section">
+          <div class="icons-container">
+            <div class="icon-item" id="profile-icon">
+              <i class="fas fa-user-circle"></i>
+              <span class="icon-label">Profile</span>
+            </div>
+            <div class="icon-item" id="events-icon">
+              <i class="fas fa-calendar-alt"></i>
+              <span class="icon-label">Events</span>
+            </div>
+            <div class="icon-item" id="calendar-icon">
+              <i class="far fa-calendar"></i>
+              <span class="icon-label">Calendar</span>
+            </div>
+            <div class="icon-item" id="announcements-icon">
+              <i class="fas fa-bullhorn"></i>
+              <span class="icon-label">Announcements</span>
+            </div>
+            <div class="icon-item" id="govt-hours-icon">
+              <i class="fas fa-building"></i>
+              <span class="icon-label">Gov't Hours</span>
+            </div>
+            <!-- Logout Icon -->
+            <div class="icon-item" id="logout-icon">
+              <i class="fas fa-sign-out-alt"></i>
+              <span class="icon-label">Logout</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Content Area -->
+        <div class="content-area">
+          <!-- Welcome Page -->
+          <section class="welcome-page" id="welcome-page">
+            <div class="welcome-header">
+              <h2>Welcome to Barangay Alabang</h2>
+              <p>
+                Your gateway to community services, events, and information in
+                the City of Alabang
+              </p>
+            </div>
+
+            <div class="welcome-content">
+              <div class="welcome-card">
+                <h3><i class="fas fa-info-circle"></i> About This Website</h3>
+                <p>
+                  This official Barangay Alabang portal is designed to keep
+                  residents informed and connected with our community. Our
+                  platform provides easy access to essential services, upcoming
+                  events, announcements, and resources.
+                </p>
+                <p>
+                  Whether you're looking for government services, community
+                  events, or important announcements, you'll find everything you
+                  need right here.
+                </p>
+              </div>
+
+              <div class="welcome-card">
+                <h3><i class="fas fa-bullseye"></i> Our Purpose</h3>
+                <p>
+                  The Barangay Alabang website serves as a digital hub for our
+                  community, with the following objectives:
+                </p>
+                <ul>
+                  <li>
+                    Provide timely information about barangay activities and
+                    services
+                  </li>
+                  <li>
+                    Facilitate communication between residents and local
+                    government
+                  </li>
+                  <li>
+                    Showcase community events and opportunities for involvement
+                  </li>
+                  <li>
+                    Offer convenient access to government resources and forms
+                  </li>
+                  <li>Promote transparency in barangay operations</li>
+                </ul>
+              </div>
+
+              <div class="welcome-card">
+                <h3>
+                  <i class="fas fa-map-marked-alt"></i> About Barangay Alabang
+                </h3>
+                <p>
+                  Barangay Alabang is one of the nine barangays of Muntinlupa
+                  City, known for its vibrant community and strategic location.
+                  Our barangay is home to residential areas, commercial
+                  establishments, and educational institutions.
+                </p>
+                <p>
+                  We take pride in our clean and green initiatives, active
+                  community participation, and commitment to serving our
+                  residents with integrity and efficiency.
+                </p>
+              </div>
+
+              <div class="welcome-card">
+                <h3><i class="fas fa-hands-helping"></i> Community Services</h3>
+                <p>
+                  Barangay Alabang offers various services to our residents,
+                  including:
+                </p>
+                <ul>
+                  <li>Issuance of barangay clearance and certificates</li>
+                  <li>Community assistance programs</li>
+                  <li>Health and wellness initiatives</li>
+                  <li>Youth and senior citizen programs</li>
+                  <li>Disaster preparedness and response</li>
+                  <li>Peace and order maintenance</li>
+                </ul>
+              </div>
+
+              <div class="mission-vision">
+                <div class="mission">
+                  <h3>Our Mission</h3>
+                  <p>
+                    To serve the residents of Barangay Alabang with dedication,
+                    transparency, and efficiency, fostering a harmonious,
+                    progressive, and resilient community through responsive
+                    governance and active citizen participation.
+                  </p>
+                </div>
+
+                <div class="vision">
+                  <h3>Our Vision</h3>
+                  <p>
+                    Barangay Alabang envisions itself as a model community -
+                    clean, green, safe, and prosperous - where residents enjoy a
+                    high quality of life, actively participate in governance,
+                    and work together towards sustainable development.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="welcome-footer">
+              <p>
+                Thank you for visiting the Barangay Alabang portal. We're
+                committed to serving you better!
+              </p>
+            </div>
+          </section>
+
+          <!-- Photo Slides Section -->
+          <section class="slides-section" id="home-content">
+            <h2 class="section-title">FEATURED NEWS</h2>
+
+            <div class="slides-container">
+              <!-- <button class="slide-arrow prev" onclick="changeSlide(-1)">
+                &#10094;
+              </button>
+              <button class="slide-arrow next" onclick="changeSlide(1)">
+                &#10095;
+              </button> -->
+
+              <!-- <div
+                class="slide active"
+                data-link="https://example.com/community-center"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                  alt="Community Center"
+                />
+                <div class="slide-content">
+                  <div class="slide-title">New Community Center Opens</div>
+                  <div class="slide-description">
+                    The City of Alabang inaugurated its new community center
+                    with modern facilities
+                  </div>
+                </div>
+              </div> -->
+
+              <!-- <div class="slide" data-link="https://example.com/festival">
+                <img
+                  src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                  alt="Summer Festival"
+                />
+                <div class="slide-content">
+                  <div class="slide-title">Summer Festival Returns</div>
+                  <div class="slide-description">
+                    Join us for the annual Alabang Summer Festival with cultural
+                    performances
+                  </div>
+                </div>
+              </div>
+
+              <div class="slide" data-link="https://example.com/infrastructure">
+                <img
+                  src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1173&q=80"
+                  alt="Road Project"
+                />
+                <div class="slide-content">
+                  <div class="slide-title">Road Rehabilitation Project</div>
+                  <div class="slide-description">
+                    Major infrastructure improvements underway across the city
+                  </div>
+                </div>
+              </div>
+
+              <div class="slide" data-link="https://example.com/education">
+                <img
+                  src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                  alt="Education Program"
+                />
+                <div class="slide-content">
+                  <div class="slide-title">New Education Programs</div>
+                  <div class="slide-description">
+                    Expanding educational opportunities for Alabang residents
+                  </div>
+                </div>
+              </div> -->
+            </div>
+
+            <div class="slide-nav">
+              <!-- <div class="slide-dot active" onclick="currentSlide(0)"></div>
+              <div class="slide-dot" onclick="currentSlide(1)"></div>
+              <div class="slide-dot" onclick="currentSlide(2)"></div>
+              <div class="slide-dot" onclick="currentSlide(3)"></div> -->
+            </div>
+          </section>
+
+          <!-- Events and Announcements Section -->
+          <section
+            class="events-announcements-section"
+            id="events-announcements-section"
+          >
+            <h2 class="section-title">EVENTS & ANNOUNCEMENTS</h2>
+
+            <div class="section-tabs">
+              <div class="tab active" data-tab="events">Events</div>
+              <div class="tab" data-tab="announcements">Announcements</div>
+            </div>
+
+            <!-- Events Tab Content -->
+            <div class="tab-content active" id="events-tab">
+              <div class="events-placeholder">
+                <i class="fas fa-calendar-day"></i>
+                <h3>Upcoming Events</h3>
+                <p>
+                  This section displays upcoming events and activities in the
+                  City of Alabang.
+                </p>
+              </div>
+
+              <div class="events-grid">
+                <div class="event-card">
+                  <div class="event-date">June 25, 2023 | 3:00 PM</div>
+                  <div class="event-title">Community Clean-up Drive</div>
+                  <div class="event-description">
+                    Join fellow residents in keeping our community clean and
+                    green. Meet at Alabang Town Center.
+                  </div>
+                </div>
+
+                <div class="event-card">
+                  <div class="event-date">July 1-2, 2025 | All Day</div>
+                  <div class="event-title">Alabang Summer Festival</div>
+                  <div class="event-description">
+                    Annual summer celebration with food stalls, cultural
+                    performances, and games for all ages.
+                  </div>
+                </div>
+
+                <div class="event-card">
+                  <div class="event-date">July 15, 2025 | 9:00 AM</div>
+                  <div class="event-title">Free Health Check-up</div>
+                  <div class="event-description">
+                    Free medical check-ups and consultations at the new
+                    Community Center.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Announcements Tab Content -->
+            <div class="tab-content" id="announcements-tab">
+              <div class="announcements-placeholder">
+                <i class="fas fa-bullhorn"></i>
+                <h3>Important Announcements</h3>
+                <p>
+                  Stay updated with the latest announcements from the City
+                  Government of Alabang.
+                </p>
+              </div>
+
+              <div class="announcements-grid">
+                <div class="announcement-card announcement-important">
+                  <div class="announcement-date">June 20, 2023</div>
+                  <div class="announcement-title">
+                    Water Interruption Schedule
+                    <span class="important-badge">IMPORTANT</span>
+                  </div>
+                  <div class="announcement-description">
+                    Water supply will be temporarily interrupted in selected
+                    areas from June 25-26 for pipeline maintenance.
+                  </div>
+                </div>
+
+                <div class="announcement-card">
+                  <div class="announcement-date">June 18, 2023</div>
+                  <div class="announcement-title">
+                    New Business Permit Requirements
+                  </div>
+                  <div class="announcement-description">
+                    Updated requirements for business permit applications
+                    effective July 1, 2023.
+                  </div>
+                </div>
+
+                <div class="announcement-card">
+                  <div class="announcement-date">June 15, 2025</div>
+                  <div class="announcement-title">
+                    Scholarship Applications Open
+                  </div>
+                  <div class="announcement-description">
+                    City scholarship program applications for SY 2023-2024 are
+                    now being accepted.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Calendar Section -->
+          <section class="calendar-section" id="calendar-section">
+            <h2 class="section-title">CALENDAR & GOVERNMENT HOURS</h2>
+
+            <div class="calendar-container">
+              <!-- Virtual Calendar -->
+              <div class="virtual-calendar">
+                <div class="calendar-header">
+                  <h3 id="calendar-month-year">June 2023</h3>
+                  <div class="calendar-nav">
+                    <button id="prev-month">
+                      <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button id="next-month">
+                      <i class="fas fa-chevron-right"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="calendar-weekdays">
+                  <div>Sun</div>
+                  <div>Mon</div>
+                  <div>Tue</div>
+                  <div>Wed</div>
+                  <div>Thu</div>
+                  <div>Fri</div>
+                  <div>Sat</div>
+                </div>
+
+                <div class="calendar-days" id="calendar-days">
+                  <!-- Calendar days will be populated by JavaScript -->
+                </div>
+
+                <div class="calendar-events">
+                  <h4>Upcoming Events</h4>
+                  <ul class="event-list">
+                    <li>
+                      <div class="event-date-badge">Jun 25</div>
+                      <div class="event-title">Community Clean-up Drive</div>
+                    </li>
+                    <li>
+                      <div class="event-date-badge">Jul 1-2</div>
+                      <div class="event-title">Alabang Summer Festival</div>
+                    </li>
+                    <li>
+                      <div class="event-date-badge">Jul 15</div>
+                      <div class="event-title">Free Health Check-up</div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Government Hours Section -->
+              <div class="govt-hours-section">
+                <div class="govt-hours-content">
+                  <i class="fas fa-clock"></i>
+                  <h3>Office Hours</h3>
+                  <p>
+                    City Government offices are open during the following hours:
+                  </p>
+
+                  <ul class="hours-list">
+                    <li>
+                      <span class="day">Monday - Thursday</span>
+                      <span class="time">8:00 AM - 5:00 PM</span>
+                    </li>
+                    <li>
+                      <span class="day">Friday</span>
+                      <span class="time">8:00 AM - 4:00 PM</span>
+                    </li>
+                    <li>
+                      <span class="day">Saturday</span>
+                      <span class="time">9:00 AM - 12:00 PM</span>
+                    </li>
+                    <li>
+                      <span class="day">Sunday</span>
+                      <span class="time">Closed</span>
+                    </li>
+                  </ul>
+
+                  <div class="current-status">
+                    <i class="fas fa-check-circle"></i> Currently Open
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="profile-modal" id="profile-modal">
+      <div class="profile-content">
+        <!-- HEADER -->
+        <div class="profile-header">
+          <h2>User Profile</h2>
+          <button class="close-btn" id="close-profile">&times;</button>
+        </div>
+
+        <div class="profile-body">
+          <!-- AVATAR -->
+          <div class="profile-avatar">
+            <img id="profile-picture" src="" alt="Profile Picture" />
+
+            <div class="profile-picture-actions">
+              <div class="file-input-wrapper">
+                <button class="btn btn-tertiary" id="edit-picture-btn">
+                  <i class="fas fa-camera"></i> Edit Picture
+                </button>
+                <input
+                  type="file"
+                  id="profile-picture-input"
+                  accept="image/*"
+                />
+              </div>
+
+              <button class="btn btn-secondary" id="remove-picture-btn">
+                <i class="fas fa-trash"></i> Remove
+              </button>
+            </div>
+
+            <div class="profile-picture-preview" id="profile-picture-preview">
+              <img id="preview-image" src="" alt="Preview" />
+              <p>New profile picture</p>
+            </div>
+          </div>
+
+          <!-- PROFILE FIELDS -->
+          <div class="profile-info">
+            <!-- FIRST NAME -->
+            <div class="profile-field">
+              <label>First Name</label>
+              <div class="value" id="profile-firstname">Juan</div>
+              <input
+                type="text"
+                class="edit-input"
+                id="edit-firstname"
+                style="display: none"
+              />
+            </div>
+
+            <!-- LAST NAME -->
+            <div class="profile-field">
+              <label>Last Name</label>
+              <div class="value" id="profile-lastname">Dela Cruz</div>
+              <input
+                type="text"
+                class="edit-input"
+                id="edit-lastname"
+                style="display: none"
+              />
+            </div>
+
+            <!-- EMAIL -->
+            <div class="profile-field">
+              <label>Email Address</label>
+              <div class="value" id="profile-email">Sample Profile</div>
+              <input
+                type="email"
+                class="edit-input"
+                id="edit-email"
+                style="display: none"
+                disabled
+              />
+            </div>
+
+            <!-- PHONE -->
+            <div class="profile-field">
+              <label>Phone Number</label>
+              <div class="value" id="profile-phone">Sample Number</div>
+              <input
+                type="tel"
+                class="edit-input"
+                id="edit-phone"
+                style="display: none"
+              />
+            </div>
+
+            <!-- DOB -->
+            <div class="profile-field">
+              <label>Date of Birth</label>
+              <div class="value" id="profile-dob">
+                01/01/2001 Sample Date of Birth
+              </div>
+              <input
+                type="date"
+                class="edit-input"
+                id="edit-dob"
+                style="display: none"
+              />
+            </div>
+
+            <!-- ADDRESS -->
+            <div class="profile-field">
+              <label>Address</label>
+              <div class="value" id="profile-address">Sample Address</div>
+              <input
+                type="text"
+                class="edit-input"
+                id="edit-address"
+                style="display: none"
+              />
+            </div>
+
+            <!-- BARANGAY -->
+            <div class="profile-field">
+              <label>Barangay</label>
+              <div class="value" id="profile-barangay">Barangay</div>
+
+              <select
+                class="edit-input"
+                id="edit-barangay"
+                style="display: none"
+              >
+                <option value="Alabang">Alabang</option>
+                <option value="Ayala Alabang">Ayala Alabang</option>
+              </select>
+            </div>
+
+            <!-- OCCUPATION -->
+            <div class="profile-field">
+              <label>Occupation</label>
+              <div class="value" id="profile-occupation">Sample Occupation</div>
+              <input
+                type="text"
+                class="edit-input"
+                id="edit-occupation"
+                style="display: none"
+              />
+            </div>
+
+            <!-- ACCOUNT TYPE 
+            <div class="profile-field">
+              <label>Account Type</label>
+              <div class="value" id="profile-account-type">Account Type</div>
+              <select
+                class="edit-input"
+                id="edit-account-type"
+                style="display: none"
+              >
+                <option value="Resident">Resident</option>
+                <option value="Business Owner">Business Owner</option>
+                <option value="Government Employee">Government Employee</option>
+                <option value="Visitor">Visitor</option>
+              </select>
+            </div> -->
+          </div>
+
+          <!-- ACTIONS -->
+          <div class="profile-actions">
+            <button class="btn btn-secondary" id="edit-profile">
+              Edit Profile
+            </button>
+            <button
+              class="btn btn-primary"
+              id="save-profile"
+              style="display: none"
+            >
+              Save Changes
+            </button>
+            <button
+              class="btn btn-secondary"
+              id="cancel-edit"
+              style="display: none"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="copyright">
+            &copy; 2025 City of Alabang. All rights reserved.
+          </div>
+          <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="/BARANGAY_MANAGEMENT_SYSTEM/frontend/js/Home.js"></script>
+  </body>
+</html>

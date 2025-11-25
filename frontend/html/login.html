@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Barangay Alabang</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="/BARANGAY_MANAGEMENT_SYSTEM/frontend/css/Login.css"
+    />
+  </head>
+  <body>
+    <div class="login-container">
+      <div class="login-header">
+        <h1><i class="fas fa-landmark"></i> Barangay Alabang</h1>
+        <p>Republic of the Philippines • City of Muntinlupa</p>
+      </div>
+
+      <div class="login-tabs">
+        <button class="login-tab active" data-type="resident-login">
+          Resident Login
+        </button>
+        <button class="login-tab" data-type="resident-signup">
+          Resident Sign Up
+        </button>
+      </div>
+
+      <div class="login-form">
+        <!-- Resident Login Form -->
+        <form id="resident-login-form" class="form-active">
+          <div class="alert alert-error" id="resident-login-error-message">
+            Invalid credentials. Please try again.
+          </div>
+
+          <div class="user-type-info">
+            <i class="fas fa-info-circle"></i>
+            <span>Access your personal dashboard and community services</span>
+          </div>
+
+          <div class="form-group">
+            <label for="resident-login-email">Email Address</label>
+            <input
+              type="email"
+              class="form-control"
+              id="resident-login-email"
+              placeholder="Enter your email"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="resident-login-password">Password</label>
+            <div class="password-input">
+              <input
+                type="password"
+                class="form-control"
+                id="resident-login-password"
+                placeholder="Enter your password"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                data-target="resident-login-password"
+              >
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="remember-forgot">
+            <div class="remember-me">
+              <input type="checkbox" id="remember-me" />
+              <label for="remember-me">Remember me</label>
+            </div>
+            <a href="#" class="forgot-password">Forgot Password?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="resident-login-btn">
+            <i class="fas fa-sign-in-alt"></i> Resident Login
+          </button>
+
+          <div class="switch-form">
+            <p>
+              Don't have an account?
+              <a href="#" id="switch-to-signup">Sign up here</a>
+            </p>
+          </div>
+        </form>
+
+        <!-- Resident Sign Up Form -->
+        <form id="resident-signup-form" style="display: none">
+          <div class="alert alert-error" id="resident-signup-error-message">
+            Please fix the errors below.
+          </div>
+
+          <div class="alert alert-success" id="resident-signup-success-message">
+            Account created successfully! You can now login.
+          </div>
+
+          <div class="user-type-info">
+            <i class="fas fa-info-circle"></i>
+            <span>Create your Barangay Alabang resident account</span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="signup-firstname">First Name</label>
+              <input
+                type="text"
+                class="form-control"
+                id="signup-firstname"
+                placeholder="Enter first name"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="signup-lastname">Last Name</label>
+              <input
+                type="text"
+                class="form-control"
+                id="signup-lastname"
+                placeholder="Enter last name"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="signup-email">Email Address</label>
+            <input
+              type="email"
+              class="form-control"
+              id="signup-email"
+              placeholder="Enter your email"
+              required
+            />
+            <div class="form-hint">
+              We'll never share your email with anyone else.
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="signup-phone">Phone Number</label>
+            <input
+              type="tel"
+              class="form-control"
+              id="signup-phone"
+              placeholder="+63 912 345 6789"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="signup-address">Address</label>
+            <input
+              type="text"
+              class="form-control"
+              id="signup-address"
+              placeholder="Enter your complete address"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="signup-barangay">Barangay</label>
+            <select class="form-control" id="signup-barangay" required>
+              <option value="">Select Barangay</option>
+              <option value="Alabang">Alabang</option>
+              <option value="Ayala Alabang">Ayala Alabang</option>
+              <option value="Bayanan">Bayanan</option>
+              <option value="Cupang">Cupang</option>
+              <option value="Poblacion">Poblacion</option>
+              <option value="Putatan">Putatan</option>
+              <option value="Sucat">Sucat</option>
+              <option value="Tunasan">Tunasan</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="signup-password">Password</label>
+            <div class="password-input">
+              <input
+                type="password"
+                class="form-control"
+                id="signup-password"
+                placeholder="Create a password"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                data-target="signup-password"
+              >
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+            <div class="signup-requirements">
+              Password must be at least 8 characters with letters and numbers
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="signup-confirm-password">Confirm Password</label>
+            <div class="password-input">
+              <input
+                type="password"
+                class="form-control"
+                id="signup-confirm-password"
+                placeholder="Confirm your password"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                data-target="signup-confirm-password"
+              >
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="remember-me">
+              <input type="checkbox" id="agree-terms" required />
+              <label for="agree-terms"
+                >I agree to the
+                <a href="#" style="color: #003366">Terms of Service</a> and
+                <a href="#" style="color: #003366">Privacy Policy</a></label
+              >
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-primary"
+            id="resident-signup-btn"
+          >
+            <i class="fas fa-user-plus"></i> Create Resident Account
+          </button>
+
+          <div class="switch-form">
+            <p>
+              Already have an account?
+              <a href="#" id="switch-to-resident-login">Login here</a>
+            </p>
+          </div>
+        </form>
+
+        <!-- Admin Login Section (Always visible) -->
+        <div class="admin-login-section">
+          <h4><i class="fas fa-user-shield"></i> Admin Access</h4>
+          <p style="font-size: 0.8rem; margin-bottom: 10px; color: #856404">
+            For Barangay officials and staff only
+          </p>
+          <button class="admin-login-btn" id="admin-login-btn">
+            <i class="fas fa-lock"></i> Admin Login
+          </button>
+        </div>
+
+        <!-- Admin Login Modal -->
+        <div
+          id="admin-login-modal"
+          style="
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+          "
+        >
+          <div class="admin-only">
+            <i class="fas fa-exclamation-triangle"></i> Restricted Access -
+            Barangay Officials Only
+          </div>
+
+          <div
+            class="alert alert-error"
+            id="admin-login-error-message"
+            style="display: none"
+          >
+            Invalid admin credentials.
+          </div>
+
+          <div class="form-group">
+            <label for="admin-email">Admin Email</label>
+            <input
+              type="email"
+              class="form-control"
+              id="admin-email"
+              placeholder="Enter Admin Email"
+              value=""
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="admin-password">Admin Password</label>
+            <div class="password-input">
+              <input
+                type="password"
+                class="form-control"
+                id="admin-password"
+                placeholder="Enter admin password"
+                value=""
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                data-target="admin-password"
+              >
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 10px">
+            <button
+              type="button"
+              class="btn btn-primary"
+              id="admin-login-submit"
+              style="flex: 2"
+            >
+              <i class="fas fa-sign-in-alt"></i> Admin Login
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              id="admin-login-cancel"
+              style="flex: 1"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+
+        <!-- <div class="demo-accounts">
+          <h4><i class="fas fa-key"></i> Demo Accounts:</h4>
+          <div class="demo-account">
+            <strong>Admin:</strong> admin@alabang.gov.ph | Password: admin123
+          </div>
+          <div class="demo-account">
+            <strong>Resident:</strong> resident@email.com | Password: user123
+          </div>
+        </div> -->
+      </div>
+    </div>
+
+    <script src="/BARANGAY_MANAGEMENT_SYSTEM/frontend/js/Login.js"></script>
+  </body>
+</html>
